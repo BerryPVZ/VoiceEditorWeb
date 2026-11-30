@@ -1,0 +1,13 @@
+{
+  "text": "Hello there! I can hear the different voices.",
+  "voices": {
+    "m2": {
+      "sha256": "21bf3c8ac86fc955d3adc6e2252056a7eb3b2bce02121541b31a3b283c90e455",
+      "pitch": 157
+    },
+    "m3": {
+      "sha256": "4761042d77f8da134e7e050dfc5713775b92e986e83cee40f7b86665fb37bf2e",
+      "pitch": 125
+    }
+  }
+}

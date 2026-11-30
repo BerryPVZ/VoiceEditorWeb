@@ -62,3 +62,9 @@ Three-Band Parametric EQ; Stereo Matrix; Three-Band Drive; Transient Designer; L
 ## Voices
 
 Ten new modified voices, Male 8–Male 17, join the existing Male 1–Male 7. Male 2 now requests 157 Hz by default.
+
+## Distinct character revision
+
+Male 1 and Male 4–17 now draw on eight native male foundations and dedicated vocal-tract/excitation profiles rather than minor repitches of Male 3. Cepstral-envelope formant changes preserve the source carrier pitch; breath, nasal anti-formants and irregular closure add character where appropriate. Male 7 is Nasal, Male 11 is Raspy / uncleared throat, and Male 12 is Goofy. The Voice demo plays the selected generated character, while uploaded-reference playback is separate. Male 2 remains at 157 Hz and Male 3 is unchanged.
+
+Validation includes all 17 voices at the same pitch and matched speed, unchanged reference-audio hashes for Male 2/3, finite bounded outputs, mobile generation/demo/export and the existing 57-item effects/tools suite.

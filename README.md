@@ -11,7 +11,7 @@ For a local test, run `python3 -m http.server 8000` in this folder and open `htt
 
 ## Agent voices
 
-The default engine is the OpenSAPI4 reimplementation of L&H TruVoice. Male 2 uses Adult Male #2 (Sidney); Male 3 uses Adult Male #3 (Eddie). Male 1 and Male 4–17 are this app's modified variants of those two, not the original TruVoice voices with those numbers. The earlier sample-derived engine remains selectable.
+The default engine is the OpenSAPI4 reimplementation of L&H TruVoice. Male 2 uses Adult Male #2 (Sidney); Male 3 uses Adult Male #3 (Eddie). The other app characters now use Peter, Douglas, Biff, Amos, Melvin and Alex as additional native foundations, with independent vocal-tract and texture profiles. Their numbered app labels do not imply unmodified original TruVoice presets. The earlier sample-derived engine remains selectable.
 
 Natural intonation and pronunciation come from TruVoice in original-compatible mode. Source Character, Clarity and Expression controls belong to sample-derived mode and are hidden in original-compatible mode. Pitch, tempo, wobble, telephone filtering and pronunciation corrections are available with both engines.
 
@@ -43,9 +43,19 @@ The browser build's Male 2 and Male 3 PCM was compared with a native build of th
 ## This update
 
 - Exactly 57 additional palette entries: 50 effects and 7 adjustable tools. Select **Latest 57** to see just these additions. The app now has 164 effect presets and 22 tools.
-- Agent voices are numbered **Male 1–Male 17**. Male 8–17 add ten modified voices with different resonances, filters, pacing, drive and register, derived from the two source voices.
+- Agent voices are numbered **Male 1–Male 17**. Male 8–17 add ten modified voices with different resonances, vocal-tract shapes, excitation, pacing and registers. The latest character revision uses all eight native male foundations instead of just Male 2/3.
 - **Male 2 defaults to 157 Hz**, before the pitch-shift control. Its sample-derived fallback model also starts at 157 Hz. This intentionally differs from the unmodified engine default.
 - New tools: Three-Band Parametric EQ, Stereo Matrix, Three-Band Drive, Transient Designer, Loop Region, Silence Trim, RMS Level Match. Tool processing happens before Cutoff Stutter. The Loop Region count includes the first play; a count of 1 bypasses the repetition.
 - The new presets and their processing descriptions are listed in [CHANGELOG.md](CHANGELOG.md).
 
 Run the offline DSP regression tests from this folder with `node tests/audio-expansion.test.cjs` (Node 18 or newer). These tests need no installed dependencies or network. Browser generation of all 17 native voices, Male 2’s requested pitch, mobile layout and WAV export were also checked.
+
+## Distinct voice characters
+
+- **Male 7 — Nasal:** a pinched vocal tract, a nasal resonance and an oral anti-formant.
+- **Male 11 — Raspy / uncleared throat:** irregular subharmonic closure, coarse nonlinear excitation and quiet breath.
+- **Male 12 — Goofy:** loose cartoon vowels, a bouncy drawl and word-aligned pitch scoops.
+- Male 1 and Male 4–17 have dedicated formant, excitation and delivery profiles. Male 2 and Male 3 retain their previous reference output, with Male 2 still set to 157 Hz.
+- **Voice demo** now synthesizes the currently selected character. It no longer plays a shared source recording. The uploaded-reference button is separate and visible only for Male 2/3.
+
+Run `node tests/voice-identity.test.cjs` to synthesize all 17 voices at the same 157 Hz and matched speed, check spectral distinction, and verify that Male 2/3 match the previous output hashes. This uses the included WebAssembly engine and needs no network or additional Node packages.
