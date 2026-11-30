@@ -1,3 +1,10 @@
+## Original online MacinTalk and family expansion
+
+- Added 95 original Mac voice/version choices over STAR, with a visible online-service label, availability check, configurable endpoint, cancellation and local audio export.
+- Changed Male 2 default pitch to 140 Hz.
+- Added 10 adult male, 10 adult female, 5 boy and 5 girl synthetic custom voices, grouped in the selector.
+- Added 20 effects covering harmonic tremolo, Euclidean/Morse gates, splice shuffle, stereo motion, octave slicing, pre-swells, spring/velvet reverb, tape heads and spectral shaping.
+
 ## Custom male voice expansion
 
 - Removed all 18 MacinTalk recreations, their section, engine and dictionary assets.

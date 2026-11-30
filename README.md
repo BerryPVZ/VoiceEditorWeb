@@ -1,3 +1,15 @@
+## Current voice and effect update
+
+Male 2 defaults to **140 Hz**. Added 10 custom adult male (Male 48–57), 10 adult female, 5 synthetic boy and 5 synthetic girl voices. Custom choices are grouped by family. Female characters use the two native TruVoice female foundations and Microsoft Mary; child-style characters use tract, excitation and cadence changes as well as pitch. These are synthesized characters, not recordings of specific children. Added 20 new rhythmic, stereo, spectral and space effects.
+
+### Original MacinTalk over STAR
+
+The original Mac voices are available through the same public STAR service used by WebsimTalk: https://speech.seedy.cc/. The app contains 95 observed original voice/version choices spanning Lion, Snow Leopard, Leopard and Tiger. These are online provider voices, **not the removed local recreations**. Their actual availability depends on connected providers; Check online availability queries the current list. Text is sent only when synthesizing or previewing a selected online voice. Audio files stay local. Other voice families continue to synthesize locally.
+
+The client uses STAR's documented revision-4 WebSocket protocol (`star-client.js`) so it does not depend on cross-origin HTTP permissions or a public CORS proxy. Returned audio is decoded in the main thread, then handed to the DSP worker for decimal pitch/speed changes, effects and export. Singing supports up to 12 words per online request and reuses a bounded in-memory cache. Cancellation closes the socket; failures are shown rather than silently substituting a different voice. The STAR URL can be changed to another compatible server. For an independently hosted method, run the [STAR coagulator and macsay provider](https://github.com/samtupy/star) on a Mac with the desired installed voices, using provider names that match the selected catalogue. Hosting such a service is separate from GitHub Pages; the editor itself remains static.
+
+Validation: `node tests/family-update.test.cjs`, `node tests/star-client.test.cjs`, and the earlier performance/reference suites. Original Fred synthesis, online singing and WAV export are also checked in the browser. Public online services can disconnect or remove providers; no offline MacinTalk engine is bundled.
+
 # VoiceEditorWeb · SwingCrush
 
 ## Host it
@@ -90,7 +102,7 @@ Run `node tests/performance.test.cjs` for original-voice hash checks, native mon
 
 ## Expanded retro voice bank
 
-The original section contains all 10 bundled L&H TruVoice voices and all 19 Microsoft modes available in OpenSAPI4 v0.2.0 (Sam, Mike, Mary, telephone, whispers, RoboSoft and room variants). SAPI4 is an API with additional third-party engines; these 29 entries cover the two bundled engines, not every third-party SAPI4 product. Male 2 retains its requested 157 Hz default. The 27 numbered voices remain intact. Soda Drinker adds speech-following low burps and damped bubble chirps with a rounded vocal tract.
+The original section contains all 10 bundled L&H TruVoice voices and all 19 Microsoft modes available in OpenSAPI4 v0.2.0 (Sam, Mike, Mary, telephone, whispers, RoboSoft and room variants). SAPI4 is an API with additional third-party engines; these 29 entries cover the two bundled engines, not every third-party SAPI4 product. Male 2 now uses the requested 140 Hz default. The 27 numbered voices remain intact. Soda Drinker adds speech-following low burps and damped bubble chirps with a rounded vocal tract.
 
 MacinTalk recreations have been removed, including their engine, dictionary and build adapter. Custom voices now include Male 28–47, each with its own native male foundation, tract shape, excitation and resonance settings. The original numbered characters and Soda Drinker remain available.
 
