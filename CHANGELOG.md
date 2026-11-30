@@ -68,3 +68,11 @@ Ten new modified voices, Male 8–Male 17, join the existing Male 1–Male 7. Ma
 Male 1 and Male 4–17 now draw on eight native male foundations and dedicated vocal-tract/excitation profiles rather than minor repitches of Male 3. Cepstral-envelope formant changes preserve the source carrier pitch; breath, nasal anti-formants and irregular closure add character where appropriate. Male 7 is Nasal, Male 11 is Raspy / uncleared throat, and Male 12 is Goofy. The Voice demo plays the selected generated character, while uploaded-reference playback is separate. Male 2 remains at 157 Hz and Male 3 is unchanged.
 
 Validation includes all 17 voices at the same pitch and matched speed, unchanged reference-audio hashes for Male 2/3, finite bounded outputs, mobile generation/demo/export and the existing 57-item effects/tools suite.
+
+## Performance modes and 27-character bank
+
+- Split the original Male 2/3 references and the custom character bank into separate visible sections.
+- Strengthened the identities of the non-reference, non-requested characters while retaining Nasal (Male 7), Raspy (Male 11) and Goofy (Male 12).
+- Added ten voices, Male 18–Male 27. Male 27 is a corrupted Male 2 with seeded stutters, large pitch jumps, 3-bit quantization and strong sample-rate reduction; its intensity is adjustable.
+- Added natural Speak, melody-based Sing and native Robotic/Monotone performance modes. Singing supports note lengths, rests, repeating melodies, tempo and transposition.
+- Added performance regression tests for actual note pitch/timing, monotone, clean reference output, 27-character diversity and corruption.

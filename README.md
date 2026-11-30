@@ -11,11 +11,11 @@ For a local test, run `python3 -m http.server 8000` in this folder and open `htt
 
 ## Agent voices
 
-The default engine is the OpenSAPI4 reimplementation of L&H TruVoice. Male 2 uses Adult Male #2 (Sidney); Male 3 uses Adult Male #3 (Eddie). The other app characters now use Peter, Douglas, Biff, Amos, Melvin and Alex as additional native foundations, with independent vocal-tract and texture profiles. Their numbered app labels do not imply unmodified original TruVoice presets. The earlier sample-derived engine remains selectable.
+The default engine is the OpenSAPI4 reimplementation of L&H TruVoice. Male 2 uses Adult Male #2 (Sidney); Male 3 uses Adult Male #3 (Eddie). The custom section includes Male 1 and Male 4–27, built from eight male foundations with deliberately contrasting vocal-tract, excitation and delivery profiles. The nasal Male 7, raspy Male 11 and goofy Male 12 retain their requested characters. Their numbered app labels do not imply unmodified original TruVoice presets. The earlier sample-derived engine remains selectable.
 
 Natural intonation and pronunciation come from TruVoice in original-compatible mode. Source Character, Clarity and Expression controls belong to sample-derived mode and are hidden in original-compatible mode. Pitch, tempo, wobble, telephone filtering and pronunciation corrections are available with both engines.
 
-The pronunciation editor supports respelling, phonemes, stressed vowel, word speed, emphasis, and start/end pitch. Drag the two endpoints of each word's pitch line or edit the numbers. Word preview does not replace a track. Dictionaries can be exported/imported as JSON; browser-local storage also remembers them when available. Corrections apply to all seventeen Agent voices.
+The pronunciation editor supports respelling, phonemes, stressed vowel, word speed, emphasis, and start/end pitch. Drag the two endpoints of each word's pitch line or edit the numbers. Word preview does not replace a track. Dictionaries can be exported/imported as JSON; browser-local storage also remembers them when available. Corrections apply to all twenty-seven Agent voices.
 
 Your text and audio are processed locally. Original-compatible synthesis downloads the included WebAssembly file, not your audio or text. No hosted speech API is used.
 
@@ -38,12 +38,12 @@ The OpenSAPI4 MIT license included here is supplied by the project’s main bran
 
 ## Validation
 
-The browser build's Male 2 and Male 3 PCM was compared with a native build of the same pinned engine and matched byte-for-byte for the test utterance. Mobile tests cover all seventeen original-compatible voices, word correction/preview, pitch editing, dictionary export/import, playback and WAV export. Both supplied swing tracks were rendered in full with unchanged duration; a synthetic offbeat test verifies suppression of the unswung duplicate. Older tempo maps, cutoff stutter, sample sentence mixing, and Feeder have regression coverage.
+The browser build's Male 2 and Male 3 PCM was compared with a native build of the same pinned engine and matched byte-for-byte for the test utterance. Mobile tests cover all twenty-seven original-compatible voices, word correction/preview, pitch editing, dictionary export/import, playback and WAV export. Both supplied swing tracks were rendered in full with unchanged duration; a synthetic offbeat test verifies suppression of the unswung duplicate. Older tempo maps, cutoff stutter, sample sentence mixing, and Feeder have regression coverage.
 
 ## This update
 
 - Exactly 57 additional palette entries: 50 effects and 7 adjustable tools. Select **Latest 57** to see just these additions. The app now has 164 effect presets and 22 tools.
-- Agent voices are numbered **Male 1–Male 17**. Male 8–17 add ten modified voices with different resonances, vocal-tract shapes, excitation, pacing and registers. The latest character revision uses all eight native male foundations instead of just Male 2/3.
+- Agent voices are numbered **Male 1–Male 27**. Male 8–17 add ten modified voices with different resonances, vocal-tract shapes, excitation, pacing and registers. The latest character revision uses all eight native male foundations instead of just Male 2/3.
 - **Male 2 defaults to 157 Hz**, before the pitch-shift control. Its sample-derived fallback model also starts at 157 Hz. This intentionally differs from the unmodified engine default.
 - New tools: Three-Band Parametric EQ, Stereo Matrix, Three-Band Drive, Transient Designer, Loop Region, Silence Trim, RMS Level Match. Tool processing happens before Cutoff Stutter. The Loop Region count includes the first play; a count of 1 bypasses the repetition.
 - The new presets and their processing descriptions are listed in [CHANGELOG.md](CHANGELOG.md).
@@ -58,4 +58,31 @@ Run the offline DSP regression tests from this folder with `node tests/audio-exp
 - Male 1 and Male 4–17 have dedicated formant, excitation and delivery profiles. Male 2 and Male 3 retain their previous reference output, with Male 2 still set to 157 Hz.
 - **Voice demo** now synthesizes the currently selected character. It no longer plays a shared source recording. The uploaded-reference button is separate and visible only for Male 2/3.
 
-Run `node tests/voice-identity.test.cjs` to synthesize all 17 voices at the same 157 Hz and matched speed, check spectral distinction, and verify that Male 2/3 match the previous output hashes. This uses the included WebAssembly engine and needs no network or additional Node packages.
+Run `node tests/voice-identity.test.cjs` to synthesize all 27 voices at the same 157 Hz and matched speed, check spectral distinction, and verify that Male 2/3 match the previous output hashes. This uses the included WebAssembly engine and needs no network or additional Node packages.
+
+## Voice sections and performance modes
+
+The voice panel has two visible sections: **Original SAPI4** (Male 2 and Male 3) and **Custom voices** (Male 1 and Male 4–27). Selecting a voice in either section activates it. Natural Speak mode preserves the two original reference outputs.
+
+- **Speak:** normal pronunciation and phrasing.
+- **Sing:** one written word per entered note. The melody repeats if it is shorter than the text. Enter notes such as `C3 D3 F#3 Bb3`, rests such as `R`, and optional beat lengths such as `C3:2 D3:0.5 R:1`. Set the song tempo and use the pitch control to transpose. Singing uses native monotone notes and time-stretches the middle of each word while retaining short consonant edges. Limits: 80 words, 45 seconds, note octaves 2–5, 0.125–8 beats per entry, and 30–300 BPM.
+- **Robotic / monotone:** native TruVoice flat-pitch character; set Robotic Texture to 0 for clean monotone. Wobble, Goofy scoops and pronunciation pitch curves are ignored. Increasing texture adds digital coloration.
+
+### Ten new characters
+
+| Voice | Character |
+|---|---|
+| Male 18 | Copper goblin: pinched upper resonance and crooked vowels |
+| Male 19 | Sibilant serpent: breath and bright fricative-like color |
+| Male 20 | Hollow android: separated resonances and electronic ring |
+| Male 21 | Mellow velvet: smooth low excitation and gentle diction |
+| Male 22 | Rusty throat: coarse irregular closure and dry grit |
+| Male 23 | Pixel puppet: miniature cavities and brittle digital color |
+| Male 24 | Wooden giant: deep hollow resonance and a woody midrange |
+| Male 25 | Nervous gremlin: quivery speech and springy resonance |
+| Male 26 | Chrome broadcaster: shifted spectral overtones over a vocal core |
+| Male 27 | Corrupted Male 2: 3-bit crushing, repeated fragments and large pitch jumps |
+
+Male 27 applies corruption after the chosen performance, so it can intentionally disrupt melody or monotone pitch. Its Corruption control blends from the clean Male 2-based voice at 0% to heavy damage at 100%. Corruption uses repeatable seeded stutters, pitch changes and sample-rate reduction.
+
+Run `node tests/performance.test.cjs` for original-voice hash checks, native monotone pitch, sung note/rest durations and pitch, new voice output, validation and corruption checks. The existing voice-identity test now covers 27 voices at matched pitch/speed; the effects/tools test remains unchanged.
