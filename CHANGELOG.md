@@ -1,3 +1,9 @@
+## Monster Male 2 and 3
+
+- Added Monster Male 2 and Monster Male 3 to custom adult male voices.
+- Each stacks the unchanged regular voice with synchronized lower and upper octaves.
+- Added separate regular/low/high layer levels and peak protection, with support for Speak, Sing and Monotone.
+
 ## Original online MacinTalk and family expansion
 
 - Added 95 original Mac voice/version choices over STAR, with a visible online-service label, availability check, configurable endpoint, cancellation and local audio export.

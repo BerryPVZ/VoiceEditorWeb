@@ -1,3 +1,7 @@
+## Monster voices
+
+Monster Male 2 and Monster Male 3 are custom adult male choices. They generate the normal Male 2 (140 Hz default) or Male 3 (125 Hz default) voice first, then stack time-preserving Rubber Band pitch shifts at −12 and +12 semitones over it. Default levels are regular 100%, low 65%, high 45%; each can be adjusted from 0–150%. A shared master gain prevents clipping. All layers use the same text, duration, pronunciation edits and performance, including singing and monotone. Regular Male 2 and Male 3 are unchanged.
+
 ## Current voice and effect update
 
 Male 2 defaults to **140 Hz**. Added 10 custom adult male (Male 48–57), 10 adult female, 5 synthetic boy and 5 synthetic girl voices. Custom choices are grouped by family. Female characters use the two native TruVoice female foundations and Microsoft Mary; child-style characters use tract, excitation and cadence changes as well as pitch. These are synthesized characters, not recordings of specific children. Added 20 new rhythmic, stereo, spectral and space effects.
