@@ -1,3 +1,9 @@
+## Custom male voice expansion
+
+- Removed all 18 MacinTalk recreations, their section, engine and dictionary assets.
+- Added Male 28–47: 20 custom male characters spanning reedy, rough, airy, brassy, croaky, mechanical and projected vocal styles.
+- Preserved original SAPI4, Talk It!, Soda Drinker, singing, piano and export.
+
 ## Portable Talk It! integration
 
 - Corrected the outdated claim that OpenTalkIt required Windows DLLs.
