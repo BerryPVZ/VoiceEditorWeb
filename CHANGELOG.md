@@ -1,3 +1,10 @@
+## Portable Talk It! integration
+
+- Corrected the outdated claim that OpenTalkIt required Windows DLLs.
+- Added the portable TalkIt_OSS WebAssembly engine and 20 original personalities in a dedicated section.
+- Added English/Spanish and vocal effort controls; connected Talk It! to singing, the piano, effects, mixer and WAV export.
+- Added native/WASM PCM fixtures for every personality in both languages.
+
 ## Retro voice expansion and singing piano
 
 - Added 8 remaining TruVoice originals and 19 Microsoft modes to the original section (29 total).
