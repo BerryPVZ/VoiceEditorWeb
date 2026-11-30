@@ -86,3 +86,20 @@ The voice panel has two visible sections: **Original SAPI4** (Male 2 and Male 3)
 Male 27 applies corruption after the chosen performance, so it can intentionally disrupt melody or monotone pitch. Its Corruption control blends from the clean Male 2-based voice at 0% to heavy damage at 100%. Corruption uses repeatable seeded stutters, pitch changes and sample-rate reduction.
 
 Run `node tests/performance.test.cjs` for original-voice hash checks, native monotone pitch, sung note/rest durations and pitch, new voice output, validation and corruption checks. The existing voice-identity test now covers 27 voices at matched pitch/speed; the effects/tools test remains unchanged.
+
+
+## Expanded retro voice bank
+
+The original section contains all 10 bundled L&H TruVoice voices and all 19 Microsoft modes available in OpenSAPI4 v0.2.0 (Sam, Mike, Mary, telephone, whispers, RoboSoft and room variants). SAPI4 is an API with additional third-party engines; these 29 entries cover the two bundled engines, not every third-party SAPI4 product. Male 2 retains its requested 157 Hz default. The 27 numbered voices remain intact. Soda Drinker adds speech-following low burps and damped bubble chirps with a rounded vocal tract.
+
+MacinTalk recreations: 18 characters from [Whackintalk](https://github.com/joehahndev/whackintalk), pinned to f99aa03625cccf16794aaaf2090a57caa24d85a5. These are approximate Klatt formant recreations, not Apple's original engine or sampled Apple voices; upstream describes Fred as tuned and the others as a first pass. CMUdict is bundled for pronunciation. Synthesis runs locally in the existing worker and supports WAV export, Sing and Monotone. To rebuild, clone the pinned upstream revision, install esbuild, and run `node source/build-macintalk.cjs /path/to/whackintalk` from this repository. See licenses/Whackintalk-MIT.txt and licenses/CMUDICT.txt.
+
+The SAPI4 WASM build now embeds both `voices/truvoice` and `voices/microsoft` from the v0.2.0 packs. Apply source/whistler-datapack-embedded.go to upstream whistler/datapack/datapack.go as well as the existing TruVoice adapter; use the matching Go 1.26 runtime. The extra Microsoft pack is loaded inside the worker, not the UI thread.
+
+Sing mode includes a touch piano with octave selection, note lengths, rest insertion, undo, clear, and melody audition. It writes the same editable note sequence used for voice generation. Piano audition uses a synthesized triangle tone and overtone; it is a composition aid rather than an acoustic piano sample.
+
+Talk It! investigation: [OpenTalkIt](https://github.com/glebasos/OpenTalkIt) wraps original SoftVoice TIBASE32.DLL and language DLLs in a Windows x86 application. It is not a browser engine; genuine Talk It! voices have not been substituted with generic SAPI voices. They would require a separate browser port/emulation or hosted Windows synthesis service.
+
+Validation: `node tests/expanded-bank.test.cjs`, `node tests/performance.test.cjs`, `node tests/voice-identity.test.cjs`, and `node tests/audio-expansion.test.cjs`.
+
+The compiled engine is shipped as `sapi4.wasm.gz` and decompressed with the browser DecompressionStream API before instantiation. After rebuilding the WASM, gzip it before deployment.

@@ -1,3 +1,12 @@
+## Retro voice expansion and singing piano
+
+- Added 8 remaining TruVoice originals and 19 Microsoft modes to the original section (29 total).
+- Added a separate 18-character MacinTalk recreation section with local synthesis and export.
+- Added Soda Drinker, a rounded speaking character with concurrent burp and bubble layers.
+- Added touch piano, octave selection, fractional note lengths, rests, undo, clear, and melody audition to Sing mode.
+- Documented the Windows-only SoftVoice dependency blocking genuine Talk It! voices in the current browser build.
+- Preserved the original Male 2/Male 3 reference waveforms and all earlier custom characters.
+
 # VoiceEditorWeb expansion
 
 57 additions in total: **50 effects + 7 tools**. Existing entries are retained.
