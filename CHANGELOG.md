@@ -1,0 +1,64 @@
+# VoiceEditorWeb expansion
+
+57 additions in total: **50 effects + 7 tools**. Existing entries are retained.
+
+| Effect | Processing |
+|---|---|
+| DC Block | Remove DC offset and sub-audible drift with a 12 Hz high-pass. |
+| Invert Polarity | Flip the sign of both channels without changing timing or level. |
+| Swap Left / Right | Exchange the two stereo channels. |
+| Left Channel Only | Copy the left channel to both outputs. |
+| Mono Bass | Center frequencies below 180 Hz while retaining upper stereo detail. |
+| All-Pass Width | Decorrelate the sides through a chain of all-pass filters. |
+| Stereo Level Balance | Attenuate the louder channel to match the quieter channel’s RMS. |
+| Mid-Only Drive | Saturate the center while preserving the stereo side signal. |
+| Bass Left / Treble Right | Route bass to the left and treble to the right with an 800 Hz crossover. |
+| Headphone Crossfeed | Blend a quiet, delayed low-frequency copy of each channel into the other. |
+| Mid / Side Color | Add warmth to the center and brightness to the sides. |
+| Small-Speaker Bass | Create upper harmonics from low bass to make it audible on smaller speakers. |
+| Envelope Ducker | Reduce gain as the incoming envelope grows louder. |
+| Soft-Knee Expander | Gradually attenuate low-level sound rather than abruptly gating it. |
+| Upward Compression | Lift quieter audible passages with a bounded gain boost. |
+| Parallel Compression | Blend heavy compression with the uncompressed signal. |
+| Hysteresis Gate | Use separate opening/closing thresholds, a hold time and smooth gain edges. |
+| Short Sustain | Reduce sustained portions while retaining attacks. |
+| Long Sustain | Emphasize sustain relative to the attack. |
+| Ducking Echo | Suppress dotted-eighth echoes while the source is loud, revealing them in gaps. |
+| Reversed-Fragment Echo | Play delayed 140 ms fragments backward behind the source. |
+| Diffused Delay | Diffuse a delayed signal through all-pass stages for a softer repeat. |
+| Pitch-Tap Echo | Combine a faster fifth-up repeat with a slower octave-down repeat. |
+| Dotted-Eighth Delay | Three diminishing repeats at three-quarters of the current beat length. |
+| Bouncing-Ball Echo | Make successive echoes arrive closer together and fade away. |
+| Spectral Gate | Suppress quiet frequency bins relative to each analysis frame’s strongest bin. |
+| Spectral Contrast | Accentuate narrow spectral peaks and reduce energy between them. |
+| Harmonic Stem | Extract the sustained component with a median spectral mask; separation is approximate. |
+| Percussive Stem | Extract transient/percussive energy with a median spectral mask; separation is approximate. |
+| Spectral Mirror | Reflect the frequency spectrum from bass to treble. |
+| 95 Hz Frequency Shift | Move frequencies by a fixed amount, creating inharmonic rather than musical transposition. |
+| Stereo Frequency Split | Shift left and right frequencies in opposite directions. |
+| Odd Harmonic Drive | Symmetric soft saturation adds predominantly odd harmonics. |
+| Even Harmonic Drive | Asymmetric saturation adds even harmonics; a high-pass removes the resulting DC. |
+| Third-Harmonic Shaper | Apply the third Chebyshev polynomial; a sine input produces a strong third harmonic. |
+| Fifth-Harmonic Shaper | Apply the fifth Chebyshev polynomial for a pronounced fifth-harmonic character. |
+| Crossover Distortion | Introduce a small dead zone around zero, as in a poorly biased amplifier. |
+| Zero-Crossing Hold | Hold the preceding half-wave’s peak until the next zero crossing. |
+| Slew-Rate Limiter | Limit sample-to-sample slope for rounded, rate-dependent transients. |
+| Magnetic Memory | A stateful nonlinear saturation model gives the signal a magnetic-memory response. |
+| Pulse-Width Voice | Drive a pulse-width oscillator with the audio and follow its loudness envelope. |
+| Peak Inversion | Invert and attenuate waveform portions above a fixed amplitude threshold. |
+| Chord Resonator | Excite four narrow resonances tuned to A, C-sharp, E and A. |
+| Frozen Formant Color | Hold an early spectral envelope while retaining the changing source phase and dynamics. |
+| Random-Access Scrub | Read deterministic random half-beat fragments with short edge fades. |
+| Palindrome Grains | Alternate forward and backward reads within small audio grains. |
+| Beat Mosaic | Reorder each group of four half-beat slices into a 1–4–2–3 pattern. |
+| Velocity Humanizer | Vary each half-beat’s volume with a repeatable seed without changing its timing. |
+| Quiet-Beat Filler | Fill very quiet beats using the most recent sufficiently loud beat. |
+| Spectral Phase Scatter | Apply fixed, repeatable per-frequency phase rotations while retaining magnitudes. |
+
+## Seven tools
+
+Three-Band Parametric EQ; Stereo Matrix; Three-Band Drive; Transient Designer; Loop Region; Silence Trim; RMS Level Match.
+
+## Voices
+
+Ten new modified voices, Male 8–Male 17, join the existing Male 1–Male 7. Male 2 now requests 157 Hz by default.

@@ -1,0 +1,51 @@
+# VoiceEditorWeb · SwingCrush
+
+## Host it
+
+1. Extract this ZIP.
+2. Upload the contents of `SwingCrush_GitHub_Pages` to the root of a GitHub repository. Keep `index.html`, `sapi4.wasm`, and `wasm_exec.js` together.
+3. In the repository, open **Settings → Pages → Deploy from a branch**, choose the branch and `/ (root)`, and save.
+4. Open the Pages URL. The site works on mobile and desktop with no backend or Windows installation.
+
+For a local test, run `python3 -m http.server 8000` in this folder and open `http://localhost:8000`. Original-compatible synthesis requires HTTP/HTTPS; a directly opened HTML file can still use the sample-derived voice engine.
+
+## Agent voices
+
+The default engine is the OpenSAPI4 reimplementation of L&H TruVoice. Male 2 uses Adult Male #2 (Sidney); Male 3 uses Adult Male #3 (Eddie). Male 1 and Male 4–17 are this app's modified variants of those two, not the original TruVoice voices with those numbers. The earlier sample-derived engine remains selectable.
+
+Natural intonation and pronunciation come from TruVoice in original-compatible mode. Source Character, Clarity and Expression controls belong to sample-derived mode and are hidden in original-compatible mode. Pitch, tempo, wobble, telephone filtering and pronunciation corrections are available with both engines.
+
+The pronunciation editor supports respelling, phonemes, stressed vowel, word speed, emphasis, and start/end pitch. Drag the two endpoints of each word's pitch line or edit the numbers. Word preview does not replace a track. Dictionaries can be exported/imported as JSON; browser-local storage also remembers them when available. Corrections apply to all seventeen Agent voices.
+
+Your text and audio are processed locally. Original-compatible synthesis downloads the included WebAssembly file, not your audio or text. No hosted speech API is used.
+
+## Swing
+
+Auto now moves the full signal instead of mixing unchanged tonal audio with delayed percussion. This avoids doubled original/swung attacks. Auto/Tight use transient-aligned anchors; Smooth retains the classic timing curve. Swing at 50% bypasses the warp. The beat detector keeps its wide range but prefers a plausible half-time interpretation above 210 BPM when strongly supported; half/double choices remain available.
+
+A BPM estimate is not a guarantee of the intended musical meter. Check source BPM, first beat offset, and eighth/sixteenth subdivision. Existing echo/reverb presets or racks still apply if you enable them.
+
+## Included engines and provenance
+
+- OpenSAPI4 v0.2.0: https://github.com/phyce/OpenSAPI4/tree/v0.2.0
+- Release voice data: `opensapi4-voices-v0.2.0.zip`, https://github.com/phyce/OpenSAPI4/releases/tag/v0.2.0
+- Go 1.26.0 WebAssembly runtime.
+- The original app also includes Rubber Band and its bundled voice/synthesis components; its in-app credits remain intact.
+
+The port adds an embedded read-only filesystem adapter and a small JavaScript-facing synthesis wrapper. Those modified source files are in `source/`. To rebuild, check out OpenSAPI4 v0.2.0, replace its `truvoice/datapack/datapack.go` with `source/datapack-embedded.go`, place `source/sapi4-wasm-main.go` in `cmd/swingwasm/main.go`, and copy the release's `voices/truvoice` folder under `cmd/swingwasm/voices/truvoice`. With Go 1.26, build using `GOOS=js GOARCH=wasm go build -trimpath -ldflags='-s -w' -o sapi4.wasm ./cmd/swingwasm`. Copy Go's matching `lib/wasm/wasm_exec.js` beside the HTML.
+
+The OpenSAPI4 MIT license included here is supplied by the project’s main branch (the v0.2.0 tag does not contain a license file); Go's runtime uses the included BSD license. Converted original Microsoft/L&H voice data is not covered by the OpenSAPI4 code license; its authors state that their code license grants no rights to that data. Names identify compatibility and do not imply Microsoft or L&H endorsement.
+
+## Validation
+
+The browser build's Male 2 and Male 3 PCM was compared with a native build of the same pinned engine and matched byte-for-byte for the test utterance. Mobile tests cover all seventeen original-compatible voices, word correction/preview, pitch editing, dictionary export/import, playback and WAV export. Both supplied swing tracks were rendered in full with unchanged duration; a synthetic offbeat test verifies suppression of the unswung duplicate. Older tempo maps, cutoff stutter, sample sentence mixing, and Feeder have regression coverage.
+
+## This update
+
+- Exactly 57 additional palette entries: 50 effects and 7 adjustable tools. Select **Latest 57** to see just these additions. The app now has 164 effect presets and 22 tools.
+- Agent voices are numbered **Male 1–Male 17**. Male 8–17 add ten modified voices with different resonances, filters, pacing, drive and register, derived from the two source voices.
+- **Male 2 defaults to 157 Hz**, before the pitch-shift control. Its sample-derived fallback model also starts at 157 Hz. This intentionally differs from the unmodified engine default.
+- New tools: Three-Band Parametric EQ, Stereo Matrix, Three-Band Drive, Transient Designer, Loop Region, Silence Trim, RMS Level Match. Tool processing happens before Cutoff Stutter. The Loop Region count includes the first play; a count of 1 bypasses the repetition.
+- The new presets and their processing descriptions are listed in [CHANGELOG.md](CHANGELOG.md).
+
+Run the offline DSP regression tests from this folder with `node tests/audio-expansion.test.cjs` (Node 18 or newer). These tests need no installed dependencies or network. Browser generation of all 17 native voices, Male 2’s requested pitch, mobile layout and WAV export were also checked.
