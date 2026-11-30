@@ -9,7 +9,7 @@ function request({endpoint='wss://speech.seedy.cc/',voice,text,signal,timeoutMs=
  function finish(error,value){if(done)return;done=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);try{socket?.close()}catch{}error?reject(error):resolve(value)}
  try{socket=new WebSocketImpl(url.href);socket.binaryType='arraybuffer'}catch(e){reject(e);return}
  timer=setTimeout(()=>finish(Error('The online voice service timed out. Try again later or select a local voice.')),timeoutMs);signal?.addEventListener('abort',abort,{once:true});
- socket.onopen=()=>{let payload={user:4};if(voice){if(!text?.trim())return finish(Error('Type text to speak.'));if(/[\r\n<>]/.test(voice))return finish(Error('Invalid online voice name.'));payload.request=voice+': '+text;payload.id='voiceeditor'}socket.send(JSON.stringify(payload))};
+ socket.onopen=()=>{let payload={user:4};if(voice){if(!text?.trim())return finish(Error('Type text to speak.'));if(/[\r\n<>]/.test(voice))return finish(Error('Invalid online voice name.'));payload.request=voice+': '+text}socket.send(JSON.stringify(payload))};
  socket.onerror=()=>finish(Error('Could not connect to the online MacinTalk service. Local voices remain available.'));
  socket.onclose=()=>{if(!done)finish(Error('The online voice service disconnected before returning audio.'))};
  socket.onmessage=event=>{try{
