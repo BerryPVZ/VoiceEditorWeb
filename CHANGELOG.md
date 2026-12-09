@@ -1,3 +1,8 @@
+## 20p / 2006 Video
+
+- Added a Vintage filter approximating heavily compressed early web-video audio with mono, narrow bandwidth, volume pumping and coarse spectral artifacts.
+- Preserves duration and pitch; Preset amount blends the effect for preview and export.
+
 ## Monster Male 2 and 3
 
 - Added Monster Male 2 and Monster Male 3 to custom adult male voices.
